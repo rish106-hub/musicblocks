@@ -3591,7 +3591,7 @@ class Singer {
 
         tur.singer.pushedNote = false;
 
-        if (callback) {
+        if (callback !== null && callback !== undefined) {
             callback();
         }
 

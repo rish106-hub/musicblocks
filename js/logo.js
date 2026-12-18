@@ -563,7 +563,7 @@ class Logo {
                 for (let i = 0; i < n; i++) {
                     const obj = this.connectionStore[turtle][blk].pop();
                     this.blockList[obj[0]].connections[obj[1]] = obj[2];
-                    if (obj[2] !== null) {
+                    if (obj[2] !== null && obj[2] !== undefined) {
                         this.blockList[obj[2]].connections[0] = obj[0];
                     }
                 }
@@ -1251,8 +1251,15 @@ class Logo {
         for (const b in tur.endOfClampSignals) {
             const signalsLength = tur.endOfClampSignals[b].length;
             for (let i = 0; i < signalsLength; i++) {
-                if (tur.endOfClampSignals[b][i] !== null) {
-                    if (!tur.butNotThese[b] || tur.butNotThese[b].indexOf(i) === -1) {
+                if (
+                    tur.endOfClampSignals[b][i] !== null &&
+                    tur.endOfClampSignals[b][i] !== undefined
+                ) {
+                    if (
+                        tur.butNotThese[b] === null ||
+                        tur.butNotThese[b] === undefined ||
+                        tur.butNotThese[b].indexOf(i) === -1
+                    ) {
                         if (!tur.singer.runningFromEvent) {
                             this.stage.dispatchEvent(tur.endOfClampSignals[b][i]);
                             tur.endOfClampSignals[b][i] = null;
@@ -1341,7 +1348,7 @@ class Logo {
                         logo.statusFields.push([blk, "dectofrac"]);
                     } else {
                         const cblk = currentBlock.connections[1];
-                        if (cblk === null) {
+                        if (cblk === null || cblk === undefined) {
                             logo.deps.errorHandler(NOINPUTERRORMSG, blk);
                             currentBlock.value = 0;
                         } else {
@@ -1428,7 +1435,7 @@ class Logo {
         // already been added to notesPlayed
 
         // Don't split the note if we are already splitting the note
-        if (split === undefined) split = true;
+        if (split === null || split === undefined) split = true;
 
         const tur = this.turtles.ithTurtle(turtle);
 
@@ -1680,7 +1687,7 @@ class Logo {
             }
         }
 
-        if (!parentLoopBlock) {
+        if (parentLoopBlock === null || parentLoopBlock === undefined) {
             // Flush the child flow unless the top entry is a loop's post-loop continuation.
             if (turtle.queue.length > 0) {
                 const tail = turtle.queue[turtle.queue.length - 1];
@@ -1937,7 +1944,7 @@ class Logo {
         // (video mode). A still-photo capture with no cameraID may still be
         // waiting for the user to grant permission, so it must not be cancelled
         // here; explicit Stop releases it in doStopTurtles().
-        if (this.cameraID !== null) {
+        if (this.cameraID !== null && this.cameraID !== undefined) {
             if (this.deps.utils.doStopVideoCam) {
                 this.deps.utils.doStopVideoCam(this.cameraID, this.setCameraID);
             }
@@ -2105,7 +2112,8 @@ class Logo {
             if (this.stepQueue[turtle].length > 0) {
                 if (
                     turtle in this._unhighlightStepQueue &&
-                    this._unhighlightStepQueue[turtle] !== null
+                    this._unhighlightStepQueue[turtle] !== null &&
+                    this._unhighlightStepQueue[turtle] !== undefined
                 ) {
                     if (this.blocks.visible) {
                         this.blocks.unhighlight(this._unhighlightStepQueue[turtle]);
@@ -2203,7 +2211,7 @@ class Logo {
         this._alreadyRunning = false;
         this._prematureRestart = false;
 
-        if (this._lastNoteTimeout !== null) {
+        if (this._lastNoteTimeout !== null && this._lastNoteTimeout !== undefined) {
             this._timerManager.clearTimeout(this._lastNoteTimeout);
             this._lastNoteTimeout = null;
             // Previous run's cleanup never fired — run it now.
@@ -2399,7 +2407,7 @@ class Logo {
                 const c = this.blockList[this.blocks.stackList[blk]].connections[1];
                 // Is there a block in the action clamp?
                 const b = this.blockList[this.blocks.stackList[blk]].connections[2];
-                if (c !== null && b !== null) {
+                if (c !== null && c !== undefined && b !== null && b !== undefined) {
                     // Don't use an action block in the trash
                     if (!this.blockList[this.blocks.stackList[blk]].trash) {
                         // We need to calculate the value of block c.
@@ -3099,7 +3107,7 @@ class Logo {
                 if (blk in tur.endOfClampSignals) {
                     while (tur.endOfClampSignals[blk].length > 0) {
                         const signal = tur.endOfClampSignals[blk].pop();
-                        if (signal !== null) {
+                        if (signal !== null && signal !== undefined) {
                             logo.stage.dispatchEvent(signal);
                         }
                     }
@@ -3121,7 +3129,7 @@ class Logo {
                 // We need to keep track of the parent block to the child
                 // flow so we can unhighlight the parent block after the
                 // child flow completes.
-                if (tur.parentFlowQueue) {
+                if (tur.parentFlowQueue !== null && tur.parentFlowQueue !== undefined) {
                     tur.parentFlowQueue.push(blk);
                     if (["do", "nameddo", "doArg", "nameddoArg"].includes(blockName)) {
                         if (!tur.actionBoundaries) {
@@ -3199,7 +3207,7 @@ class Logo {
                 }
             }
 
-            if (nextBlock !== null) {
+            if (nextBlock !== null && nextBlock !== undefined) {
                 if (parentBlk !== blk) {
                     // The wait block waits _waitTimes longer than other
                     // blocks before it is unhighlighted.
@@ -3231,7 +3239,8 @@ class Logo {
                 }
 
                 if (
-                    (tur.singer.backward.length > 0 && connections[0] === null) ||
+                    (tur.singer.backward.length > 0 &&
+                        (connections[0] === null || connections[0] === undefined)) ||
                     (tur.singer.backward.length === 0 &&
                         (lastConnection === null || lastConnection === undefined))
                 ) {
