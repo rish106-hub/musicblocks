@@ -2662,8 +2662,7 @@ class Singer {
             if (tur.singer.swing.length > 0) {
                 // Deprecated swing path; newswing2 takes the target as an argument.
                 const swingTargetLast = last(tur.singer.swingTarget);
-                // eslint-disable-next-line eqeqeq
-                if (swingTargetLast == null) {
+                if (swingTargetLast === null || swingTargetLast === undefined) {
                     // When we start a swing we need to keep track of the initial beat value
                     tur.singer.swingTarget[tur.singer.swingTarget.length - 1] = noteBeatValue;
                 }
@@ -3592,8 +3591,7 @@ class Singer {
 
         tur.singer.pushedNote = false;
 
-        // eslint-disable-next-line eqeqeq
-        if (callback != null) {
+        if (callback) {
             callback();
         }
 
