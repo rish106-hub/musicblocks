@@ -45,7 +45,7 @@
         "@stryker-mutator/util": "9.6.1",
         "autoprefixer": "10.5.2",
         "cross-env": "^7.0.3",
-        "cssnano": "^7.1.9",
+        "cssnano": "^10.2.0",
         "cypress": "^15.21.2",
         "electron": "42.11.18",
         "electron-builder": "26.15.3",
@@ -80,11 +80,11 @@
         "express": "5.2.1",
         "howler": "1.1.25",
         "http-server": "^14.1.1",
-        "i18next": "^25.8.18",
+        "i18next": "^26.3.4",
         "i18next-http-backend": "4.0.4",
         "jquery": "3.7.1",
         "jquery-ui-dist": "1.12.1",
-        "materialize-css": "0.100.2",
+        "materialize-css": "1.0.0",
         "tone": "^15.1.22"
     },
     "build": {
